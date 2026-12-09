@@ -1275,9 +1275,82 @@ export const mmsRotations: MmsRotation[] = [
 ];
 
 export const mmsCapstone = {
-  workingTitle: "Improving Resource & Support Access for Marginalized Populations",
-  body: "A team-based capstone addressing a wicked problem, delivered across an environmental scan, a systematic literature review, and a final report and presentation.",
-  fields: ["Task", "Action", "Result", "Reflection"],
+  workingTitle: "Mistrust and access to mental health care",
+  teamName: "The Dopaminions",
+  question:
+    "How do mistrust and other systemic barriers influence access to mental health care among marginalized populations in Canada?",
+  problem:
+    "Many marginalized people still can't or won't use mental health services, even when the services exist. The question isn't only whether care is available. It's why it isn't used.",
+  milestones: [
+    {
+      label: "Milestone 1",
+      title: "Environmental scan and project plan",
+      when: "Aug 26 to 28, 2026",
+      body: "We mapped the barriers marginalized groups face in getting mental health care, built a search strategy, and wrote an executive summary. Feedback: organize by barrier (stigma, mistrust, cultural fit), not by population.",
+      status: "done" as const,
+    },
+    {
+      label: "Milestone 2",
+      title: "Systematic review",
+      when: "Nov 2026",
+      body: "Our team's systematic review pulled together 144 studies. We kept the full scope rather than narrowing to a few groups.",
+      status: "done" as const,
+    },
+    {
+      label: "Milestone 3",
+      title: "Final report and presentations",
+      when: "Report Mar 2027; presentations Apr 2 and 5, 2027",
+      body: "We will add what our team learned in its rotations, write calls to action, then aim for a journal.",
+      status: "next" as const,
+    },
+  ],
+  numbers: [
+    { value: "4,534", label: "records found in 4 databases" },
+    { value: "2,808", label: "titles and abstracts screened, after 1,726 duplicates removed" },
+    { value: "430", label: "full texts sought" },
+    { value: "144", label: "studies included" },
+  ],
+  numbersNote:
+    "Each record was screened by two reviewers. Quality was checked with a standard checklist for mixed-methods studies, and barriers were mapped with an access-to-care framework.",
+  role: [
+    "Screened titles and abstracts, then full texts, in Covidence.",
+    "Extracted data and checked the quality of included studies.",
+    "Made our team's figures, including the study-flow diagram below.",
+  ],
+  found: [
+    "Stigma was reported far more often than mistrust across the studies, even though we started from mistrust. That counts how often each was reported, not how much each matters.",
+    "Mistrust is learned. It builds from past experiences with systems.",
+    "Barriers feed each other.",
+  ],
+  artifacts: [
+    {
+      title: "Pitch slide",
+      note: "Milestone 1: how we framed the problem.",
+      src: "/images/mms-capstone/dopaminions-pitch-slide.jpg",
+      alt: "The Dopaminions pitch slide: the barriers to accessing and using mental health resources among marginalized populations in Canada, with our working definition, stakeholders, key takeaways and goal",
+    },
+    {
+      title: "Study-flow diagram",
+      note: "Milestone 2: from 4,534 records to 144 included studies.",
+      src: "/images/mms-capstone/review-study-flow-diagram.jpg",
+      alt: "Flow diagram of the review: 4,534 records identified, 2,808 screened, 430 full texts sought, 144 studies included",
+    },
+    {
+      title: "Barriers chart",
+      note: "Milestone 2: how often each barrier appeared across the 144 studies.",
+      src: "/images/mms-capstone/review-barriers-chart.jpg",
+      alt: "Bar chart of barriers by number of studies, led by stigma in 95 studies, cultural fit or safety in 73, discrimination or racism in 64 and mistrust in 51",
+    },
+  ],
+  photo: {
+    src: "/images/mms-capstone/team-holiday-photo.jpg",
+    alt: "The four members of our capstone team in front of a holiday display",
+    caption: "Our capstone team at a holiday display.",
+  },
+  reflection: [
+    "Services only help if people trust them.",
+    "Our team started from mistrust, but the evidence put stigma first. Letting the evidence lead, rather than the idea I walked in with, is the habit I want to keep.",
+  ],
 };
 
 export const mmsSeminars = [
