@@ -15,7 +15,11 @@ function AtlasRedirect() {
   return (
     <main className="mx-auto max-w-xl px-5 py-24 text-center">
       <p className="text-muted-foreground">
-        Opening <a className="underline" href={profile.atlas.href}>Atlas</a>…
+        Opening{" "}
+        <a className="underline" href={profile.atlas.href}>
+          Atlas
+        </a>
+        …
       </p>
     </main>
   );
