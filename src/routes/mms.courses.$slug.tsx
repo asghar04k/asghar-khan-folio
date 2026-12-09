@@ -37,7 +37,11 @@ function CourseDetailPage() {
   const detail = courseDetails[course.slug];
 
   return (
-    <PageShell eyebrow="MMS Program · Courses" title={course.title} intro={course.description}>
+    <PageShell
+      eyebrow="MMS Program · Courses"
+      title={course.title}
+      intro={detail?.intro ?? course.description}
+    >
       <Link
         to="/mms/courses"
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
@@ -47,12 +51,14 @@ function CourseDetailPage() {
 
       {detail ? (
         <>
-          <Reveal className="mt-8">
-            <p className="ledger">What this course was about</p>
-            <p className="mt-2 max-w-3xl text-lg leading-relaxed text-foreground/90">
-              {detail.summary}
-            </p>
-          </Reveal>
+          {detail.summary && (
+            <Reveal className="mt-8">
+              <p className="ledger">What this course was about</p>
+              <p className="mt-2 max-w-3xl text-lg leading-relaxed text-foreground/90">
+                {detail.summary}
+              </p>
+            </Reveal>
+          )}
 
           <SectionHeading note="Below are selected pieces of work from this course.">
             Selected Work
@@ -112,8 +118,67 @@ function CourseDetailPage() {
                     {((w.documents && w.documents.length > 0) ||
                       w.references ||
                       w.audio ||
+                      w.video ||
+                      w.table ||
                       w.heroImage) && (
                       <div className="flex flex-col gap-4">
+                        {w.video && (
+                          <figure className="overflow-hidden rounded-2xl border border-border bg-card">
+                            <video
+                              controls
+                              preload="metadata"
+                              poster={w.video.poster}
+                              className="aspect-video w-full bg-black object-contain"
+                            >
+                              <source src={w.video.src} type="video/mp4" />
+                              <track kind="captions" />
+                            </video>
+                            <figcaption className="border-t border-border px-4 py-2 text-center text-xs text-muted-foreground">
+                              {w.video.caption}
+                            </figcaption>
+                          </figure>
+                        )}
+                        {w.table && (
+                          <div className="overflow-hidden rounded-2xl border border-border bg-card">
+                            <p className="ledger border-b border-border px-4 py-3">
+                              {w.table.caption}
+                            </p>
+                            <table className="w-full text-sm">
+                              <thead>
+                                <tr className="text-left text-xs text-muted-foreground">
+                                  {w.table.columns.map((c) => (
+                                    <th key={c} className="px-4 py-2 font-medium">
+                                      {c}
+                                    </th>
+                                  ))}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {w.table.rows.map((r) => (
+                                  <tr key={r[0]} className="border-t border-border">
+                                    {r.map((cell, ci) => (
+                                      <td
+                                        key={cell}
+                                        className={
+                                          ci === 0
+                                            ? "px-4 py-2.5"
+                                            : "px-4 py-2.5 font-medium text-primary"
+                                        }
+                                      >
+                                        {cell}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                            {w.table.note && (
+                              <p className="border-t border-border px-4 py-2 text-xs text-muted-foreground">
+                                {w.table.note}
+                              </p>
+                            )}
+                          </div>
+                        )}
                         {w.heroImage &&
                           (() => {
                             const img = (
