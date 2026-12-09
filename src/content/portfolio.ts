@@ -1189,15 +1189,33 @@ export const mmsRotations: MmsRotation[] = [
               "Research: one dense paragraph of jargon became a plain-language question and featured papers.",
           },
           {
+            src: "/images/mms-rotations/khokhar-website-before-after-3-team.jpg",
+            alt: "Team page before and after",
+            caption:
+              "Team: a long bio in a single text block became profile cards with roles, links and expandable details.",
+          },
+          {
             src: "/images/mms-rotations/khokhar-website-before-after-4-publications.jpg",
             alt: "Publications page before and after",
             caption:
               "Publications: a plain list that stopped in 2024 became all 89 papers with featured cards.",
           },
           {
+            src: "/images/mms-rotations/khokhar-website-before-after-5-news.jpg",
+            alt: "News page before and after",
+            caption:
+              "News: a feed whose latest post was June 2024 became an up-to-date list tagged by type and filterable by year.",
+          },
+          {
             src: "/images/mms-rotations/khokhar-website-before-after-6-gallery.jpg",
             alt: "Gallery page before and after",
             caption: 'Gallery: a single "click here" link became photos and videos on the page.',
+          },
+          {
+            src: "/images/mms-rotations/khokhar-website-before-after-7-join-us.jpg",
+            alt: "Join us page before and after",
+            caption:
+              "Join us: one line with an email address became clear paths for undergraduates, graduate students and postdocs.",
           },
         ],
       },
@@ -1213,6 +1231,13 @@ export const mmsRotations: MmsRotation[] = [
           { label: "Store", text: "The tissue is frozen until it is needed." },
           { label: "Examine", text: "It is sliced into thin sections for staining and imaging." },
         ],
+      },
+    ],
+    photos: [
+      {
+        src: "/images/mms-rotations/khokhar-lab-coat.jpg",
+        alt: "A white lab coat covered in handwritten notes and drawings, with a large Khokhar Lab logo on the back",
+        caption: "A lab coat signed and decorated by the lab.",
       },
     ],
     reflection: [
