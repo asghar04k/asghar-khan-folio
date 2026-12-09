@@ -70,7 +70,25 @@ function MmsIndex() {
         </div>
       </Reveal>
 
-      <ol className="mt-10 space-y-3">
+      <Reveal className="mt-10">
+        <Link
+          to="/mms/courses/$slug"
+          params={{ slug: "science-policy" }}
+          className="lift wash-soft block rounded-3xl border border-primary/30 bg-card p-6 sm:p-7"
+        >
+          <p className="ledger text-primary">Featured</p>
+          <h2 className="mt-2 text-xl font-semibold tracking-tight">Drug policy simulation</h2>
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            A month as a policy team for Health Canada: from evidence to a regulatory fix for who
+            gets included in drug trials.
+          </p>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+            See the Science Policy course <span aria-hidden="true">→</span>
+          </span>
+        </Link>
+      </Reveal>
+
+      <ol className="mt-6 space-y-3">
         {journey.map((s, i) => (
           <Reveal as="li" key={s.to} delay={i * 60}>
             <Link
