@@ -10,7 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { certifications, cliftonStrengths, seminarSeries } from "@/content/portfolio";
+import { certifications, cliftonStrengths, seminarFall, seminarSeries } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/mms/seminars")({
@@ -81,15 +81,15 @@ function TimelineStrip() {
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-primary/30 bg-primary/10" />
-            Selected as an artifact below
+            Featured session (has its own card below)
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-border bg-card" />
-            Hover for details
+            Lightning session (short note, hover for details)
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-dashed border-border/50 bg-muted/30" />
-            No session
+            No session (holiday)
           </span>
         </div>
       </Reveal>
@@ -297,7 +297,24 @@ function SeminarsPage() {
       title="Interdisciplinary Skill Development"
       intro={seminarSeries.intro}
     >
-      <SectionHeading note="12 Friday mornings, all summer">Timeline</SectionHeading>
+      <nav aria-label="Seminar terms" className="flex flex-wrap gap-2 text-sm">
+        <a
+          href="#summer-term"
+          className="rounded-full border border-border px-4 py-1.5 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+        >
+          Summer term
+        </a>
+        <a
+          href="#fall-term"
+          className="rounded-full border border-border px-4 py-1.5 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+        >
+          Fall term
+        </a>
+      </nav>
+
+      <div id="summer-term" className="scroll-mt-24">
+        <SectionHeading note="12 Friday mornings, all summer">Summer term: Timeline</SectionHeading>
+      </div>
       <TimelineStrip />
 
       <SectionHeading note="4 sessions, in full">Featured Sessions</SectionHeading>
@@ -383,7 +400,7 @@ function SeminarsPage() {
         ))}
       </ul>
 
-      <SectionHeading>Self-Reflection</SectionHeading>
+      <SectionHeading>Summer term: Self-Reflection</SectionHeading>
       <Reveal>
         <article className="wash-soft rounded-3xl border border-border bg-card p-6 sm:p-8">
           <Quote className="h-7 w-7 text-primary/40" />
@@ -405,6 +422,63 @@ function SeminarsPage() {
           </div>
         </article>
       </Reveal>
+
+      <div id="fall-term" className="scroll-mt-24">
+        <SectionHeading note={seminarFall.title}>Fall term</SectionHeading>
+      </div>
+      <Reveal>
+        <p className="max-w-3xl text-lg leading-relaxed text-foreground/90">
+          {seminarFall.summary}
+        </p>
+      </Reveal>
+      <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {seminarFall.featured.map((f, i) => (
+          <Reveal as="li" key={f.slug} delay={i * 50}>
+            <article
+              id={f.slug}
+              className="lift flex h-full scroll-mt-24 flex-col rounded-3xl border border-border bg-card p-6"
+            >
+              <p className="ledger">{f.kind}</p>
+              <h3 className="mt-1 text-lg font-medium text-balance">{f.title}</h3>
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-foreground/85">
+                <p>
+                  <span className="ledger mr-1.5">The Setup</span>
+                  {f.setup}
+                </p>
+                {"strands" in f && f.strands && (
+                  <ul className="space-y-1.5">
+                    {f.strands.map((st) => (
+                      <li key={st.label}>
+                        <span className="font-medium text-primary">{st.label}.</span> {st.text}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {"attended" in f && f.attended && (
+                  <ul className="space-y-1.5">
+                    {f.attended.map((a) => (
+                      <li key={a.date}>
+                        <span className="font-medium text-primary">{a.date}.</span> {a.text}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <p>
+                  <span className="ledger mr-1.5">What I Did</span>
+                  {f.whatIDid}
+                </p>
+                <p>
+                  <span className="ledger mr-1.5">What Stuck</span>
+                  {f.whatStuck}
+                </p>
+                {"note" in f && f.note && (
+                  <p className="text-xs text-muted-foreground italic">{f.note}</p>
+                )}
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </ul>
     </PageShell>
   );
 }
