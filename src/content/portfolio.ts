@@ -296,6 +296,36 @@ export type Project = {
 export const research: Project[] = [
   {
     title:
+      "Chasing Clinical Utility: Clinician Challenges Evaluating the Use of Artificial Intelligence in Everyday Practice in Older Adult Care",
+    org: "AGE-WELL 2026 Annual Conference, Ottawa · with Provincial Geriatrics Leadership Ontario",
+    year: "2026",
+    summary:
+      "A poster at a national aging-and-technology conference. A scoping review that maps the evidence on AI for older adults across five clinical areas: dementia, falls, frailty, polypharmacy and home care. The bottom line: AI research is accelerating faster than clinicians can assess its real-world clinical usefulness.",
+    details: [
+      "Authors: Kelly A. Kay, PhD · Justin Kim, MD, CCFP · Asghar Khan, BHSc · Daniel Yacoub, MD, CCFP · Sai-Amrit Maharaj, MHSc · Nihal Haque, MD, FRCPC. Affiliations: Provincial Geriatrics Leadership Ontario, Ontario Tech University, University of Toronto, Western University, McMaster University, Scarborough Health Network.",
+      "Role: co-author and presenter. Presented Nov 3, 2026.",
+      "Method: searched Ovid MEDLINE, CINAHL, PsycINFO and EMBASE for studies from 2020 to August 2023 in adults aged 55 and over. 1,816 records identified, 97 studies included.",
+      "I can now present a scoping review's findings to clinicians and policy audiences in one page and a few minutes of conversation.",
+      "This is the next output of my earlier work on AI in geriatric medicine (see the scoping review below).",
+    ],
+    links: [{ label: "View the poster (PDF)", href: "/documents/agewell-2026-poster.pdf" }],
+    images: [
+      {
+        src: "/images/research/agewell-2026-presenting-2.jpg",
+        alt: "Asghar Khan standing beside his poster at the AGE-WELL 2026 conference",
+      },
+      {
+        src: "/images/research/agewell-2026-poster-board.jpg",
+        alt: "The Chasing Clinical Utility poster on its board at the AGE-WELL 2026 conference",
+      },
+      {
+        src: "/images/research/agewell-2026-badge.jpg",
+        alt: "AGE-WELL 2026 annual conference name badge",
+      },
+    ],
+  },
+  {
+    title:
       "Applying a QI Framework to Improve Developmental Service Navigation in Down Syndrome Care",
     org: "The Hospital for Sick Children (SickKids)",
     year: "2025",
