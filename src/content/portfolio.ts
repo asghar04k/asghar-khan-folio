@@ -692,7 +692,8 @@ export type SelectedWorkItem = {
 };
 
 export type CourseDetail = {
-  intro: string;
+  /** 2 to 3 sentences, shown first on the course page as "What this course was about". */
+  summary: string;
   selectedWork: SelectedWorkItem[];
   alsoInThisCourse: { intro: string; topics: string[] };
   reflection: string[];
@@ -700,8 +701,8 @@ export type CourseDetail = {
 
 export const courseDetails: Record<string, CourseDetail> = {
   "communicating-science": {
-    intro:
-      "This course was about making science understandable to everyone, not just other scientists. It covered microteach presentations, a group lay summary, a SciComm grant proposal with peer review and response letters, predatory publishing and preprints, storytelling with visiting author Dr. Adrian Owen, and a closing debate on open science, alongside nine weekly LinkedIn posts translating each class into a public reflection for a professional audience.",
+    summary:
+      "This course was about making science understandable to everyone, not just other scientists. We practised it through short presentations, a plain-language summary, a grant-style outreach proposal with peer review, and a closing debate on open science.",
     selectedWork: [
       {
         title: 'SciComm Outreach Proposal, "From Research to Reality"',
@@ -776,8 +777,8 @@ export const courseDetails: Record<string, CourseDetail> = {
     ],
   },
   "academic-integrity-professionalism": {
-    intro:
-      "A case-based course on ethics and professionalism in research, clinical work, and industry: real cases of misconduct and retraction, plus sessions on professional values, teamwork, and AI ethics.",
+    summary:
+      "A case-based course on ethics and professionalism in research, clinical work, and industry. We worked through real cases of misconduct and retraction, plus sessions on professional values, teamwork, and AI ethics.",
     selectedWork: [
       {
         title: "Obokata Case Brief: The STAP Stem Cell Controversy",
@@ -847,7 +848,7 @@ export const courseDetails: Record<string, CourseDetail> = {
     ],
   },
   "science-policy": {
-    intro: `A month-long policy simulation where four of us worked as a federal "policy team" tackling a real health policy issue end to end: from literature review and stakeholder mapping through to a proposed regulatory solution, alongside sessions on how government works, risk and change management, and performance measurement. The three entries below trace that same project, our team's file on Sex- and Gender-Based Analysis Plus (SGBA+) in drug development, from research to a proposed solution.`,
+    summary: `A month-long policy simulation where four of us worked as a federal "policy team" on one real health policy issue, from literature review and stakeholder mapping to a proposed regulatory solution. The three pieces below trace that project, our team's file on sex- and gender-based analysis in drug development.`,
     selectedWork: [
       {
         title: "Literature Review & Environmental Scan: SGBA+ in Drug Development",

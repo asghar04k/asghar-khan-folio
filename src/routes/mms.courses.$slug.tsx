@@ -37,11 +37,7 @@ function CourseDetailPage() {
   const detail = courseDetails[course.slug];
 
   return (
-    <PageShell
-      eyebrow="MMS Program · Courses"
-      title={course.title}
-      intro={detail?.intro ?? course.description}
-    >
+    <PageShell eyebrow="MMS Program · Courses" title={course.title} intro={course.description}>
       <Link
         to="/mms/courses"
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
@@ -51,6 +47,13 @@ function CourseDetailPage() {
 
       {detail ? (
         <>
+          <Reveal className="mt-8">
+            <p className="ledger">What this course was about</p>
+            <p className="mt-2 max-w-3xl text-lg leading-relaxed text-foreground/90">
+              {detail.summary}
+            </p>
+          </Reveal>
+
           <SectionHeading note="Below are selected pieces of work from this course.">
             Selected Work
           </SectionHeading>

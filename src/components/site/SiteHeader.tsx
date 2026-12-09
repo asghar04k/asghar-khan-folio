@@ -29,7 +29,7 @@ type NavEntry = { kind: "link"; to: string; label: string } | { kind: "dropdown"
 // "personal" (default): profile pages up front as individual links, MMS pages
 // tucked into an "MMS" dropdown at the end.
 // "mms": roles swapped for the MMS-focused deployment. The Profile dropdown
-// (Awards/Work Experience/Resume/etc.) sits right after Home, so a visitor
+// (Awards/Work Experience/Resume/etc.) sits right after Home and Resume, so a visitor
 // learns who you are before going into the coursework, then the MMS pages
 // follow as individual links (the actual focus of that deployment).
 // See site-mode.ts.
@@ -37,6 +37,7 @@ const navEntries: NavEntry[] =
   siteMode === "mms"
     ? [
         { kind: "link", to: "/", label: "Home" },
+        { kind: "link", to: "/resume", label: "Resume" },
         { kind: "dropdown" },
         ...mmsLinks.map((l) => ({ kind: "link" as const, ...l })),
       ]
