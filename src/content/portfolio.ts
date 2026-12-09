@@ -648,22 +648,22 @@ export const mmsCourses = [
     active: true,
   },
   {
-    slug: "designing-analyzing-research",
-    title: "Designing, Analyzing & Interpreting Medical Science Research",
-    description: "Study design, analysis, and critical interpretation of medical science research.",
-    active: false,
-  },
-  {
     slug: "ethical-research-practices",
     title: "Ethical Research Practices",
     description: "Research ethics frameworks and their application in practice.",
-    active: false,
+    active: true,
+  },
+  {
+    slug: "designing-analyzing-research",
+    title: "Designing, Analyzing & Interpreting Medical Science Research",
+    description: "Study design, analysis, and critical interpretation of medical science research.",
+    active: true,
   },
   {
     slug: "data-science",
     title: "Data Science",
     description: "Applied data handling and analysis for health research.",
-    active: false,
+    active: true,
   },
   {
     slug: "research-excellence-diversity",
@@ -689,11 +689,15 @@ export type SelectedWorkItem = {
   heroImage?: { src: string; alt: string; caption?: string; href?: string };
   audio?: { src: string; podcastName: string; description: string };
   links?: { label: string; href: string }[];
+  video?: { src: string; poster?: string; caption: string };
+  table?: { caption: string; columns: string[]; rows: string[][]; note?: string };
 };
 
 export type CourseDetail = {
-  /** 2 to 3 sentences, shown first on the course page as "What this course was about". */
-  summary: string;
+  /** Original intro, shown under the page title (courses presented before the Dec 2026 update). */
+  intro?: string;
+  /** 2 to 3 sentences, shown first on newer course pages as "What this course was about". */
+  summary?: string;
   selectedWork: SelectedWorkItem[];
   alsoInThisCourse: { intro: string; topics: string[] };
   reflection: string[];
@@ -701,8 +705,8 @@ export type CourseDetail = {
 
 export const courseDetails: Record<string, CourseDetail> = {
   "communicating-science": {
-    summary:
-      "This course was about making science understandable to everyone, not just other scientists. We practised it through short presentations, a plain-language summary, a grant-style outreach proposal with peer review, and a closing debate on open science.",
+    intro:
+      "This course was about making science understandable to everyone, not just other scientists. It covered microteach presentations, a group lay summary, a SciComm grant proposal with peer review and response letters, predatory publishing and preprints, storytelling with visiting author Dr. Adrian Owen, and a closing debate on open science, alongside nine weekly LinkedIn posts translating each class into a public reflection for a professional audience.",
     selectedWork: [
       {
         title: 'SciComm Outreach Proposal, "From Research to Reality"',
@@ -777,8 +781,8 @@ export const courseDetails: Record<string, CourseDetail> = {
     ],
   },
   "academic-integrity-professionalism": {
-    summary:
-      "A case-based course on ethics and professionalism in research, clinical work, and industry. We worked through real cases of misconduct and retraction, plus sessions on professional values, teamwork, and AI ethics.",
+    intro:
+      "A case-based course on ethics and professionalism in research, clinical work, and industry: real cases of misconduct and retraction, plus sessions on professional values, teamwork, and AI ethics.",
     selectedWork: [
       {
         title: "Obokata Case Brief: The STAP Stem Cell Controversy",
@@ -848,7 +852,7 @@ export const courseDetails: Record<string, CourseDetail> = {
     ],
   },
   "science-policy": {
-    summary: `A month-long policy simulation where four of us worked as a federal "policy team" on one real health policy issue, from literature review and stakeholder mapping to a proposed regulatory solution. The three pieces below trace that project, our team's file on sex- and gender-based analysis in drug development.`,
+    intro: `A month-long policy simulation where four of us worked as a federal "policy team" tackling a real health policy issue end to end: from literature review and stakeholder mapping through to a proposed regulatory solution, alongside sessions on how government works, risk and change management, and performance measurement. The three entries below trace that same project, our team's file on Sex- and Gender-Based Analysis Plus (SGBA+) in drug development, from research to a proposed solution.`,
     selectedWork: [
       {
         title: "Literature Review & Environmental Scan: SGBA+ in Drug Development",
@@ -906,6 +910,175 @@ export const courseDetails: Record<string, CourseDetail> = {
     reflection: [
       "This course made policy work feel real in a way that's hard to get from a lecture. Carrying one file, SGBA+ in drug development, through an entire month, from the literature review all the way to a defensible regulatory solution, showed me how much groundwork sits underneath a single policy recommendation: the evidence has to hold up, the stakeholders have to be mapped honestly, and the solution has to name a real lever, not just a good idea.",
       `Writing the "Challenges to be Addressed" section pushed me to think harder about why well-intentioned policy sometimes doesn't work, not because people disagree with it, but because it isn't specific enough to close the actual gap. That's a lesson I want to carry beyond this course: a recommendation is only as strong as the mechanism behind it.`,
+    ],
+  },
+  "ethical-research-practices": {
+    summary:
+      "This course asked when research is justified, not just how to make it safer. We wrote about animal research, toured an animal facility, worked through a community research case, and drafted and reviewed a research ethics board application as a group.",
+    selectedWork: [
+      {
+        title: 'Animal Investigation Blog: "Can a lab animal have dignity?"',
+        task: "Write a short blog post on whether a lab animal can have dignity.",
+        actions:
+          "Argued that sentience, not intelligence or usefulness, is what makes an animal's interests matter, drawing on Canada's 2026 animal ethics principles and reporting guidelines for animal studies.",
+        results:
+          "I can now take a clear, defended position for a public audience, and I now check length and add an AI-use statement before I submit.",
+        documents: [{ src: "/documents/animal-investigation-blog.pdf", label: "Blog post" }],
+      },
+      {
+        title: "Community Research Ethics Case Study",
+        task: "Analyze a proposed study with a community food-support program for risks to consent and confidentiality.",
+        actions:
+          "Flagged three risks: staff recruiting clients at food pickup, a gift card that depended on taking part, and sharing client-level data with the agency. Proposed independent recruitment, aggregate-only reporting and accessible formats.",
+        results:
+          "I can now spot where power imbalances undermine voluntary consent, and I will carry that into my community rotation.",
+        documents: [
+          {
+            src: "/documents/community-research-ethics-case-study.pdf",
+            label: "Case study",
+          },
+        ],
+      },
+      {
+        title: "Three-Minute Video: the 3Rs in a Real Lab",
+        task: "Explain replace, reduce and refine (the 3Rs) in a three-minute video with one slide, using a real published experiment.",
+        actions:
+          "Applied the 3Rs to a published Khokhar Lab experiment on how a high dose of edible THC affects brain activity and behaviour in rats, and whether the effects differ by sex.",
+        results:
+          "I can now explain an ethics framework in three minutes and tie it to a real lab's work, which helped when I later joined that lab for my basic science rotation.",
+        video: {
+          src: "/video/3rs-video.mp4",
+          poster: "/images/mms-courses/3rs-video-slide.jpg",
+          caption: "Applying the 3Rs to an edible cannabis experiment (3 min)",
+        },
+      },
+    ],
+    alsoInThisCourse: {
+      intro: "Beyond these three pieces, this course also included:",
+      topics: [
+        "Animal research regulations",
+        "Transparent reporting of animal studies",
+        "Foundations of human research ethics",
+        "A group case-study exercise",
+        "A tour of an animal research facility",
+        "A group research ethics board application and mock review",
+        "An opinion paper on animal ethics",
+      ],
+    },
+    reflection: [
+      "I went in treating the 3Rs as the core of animal ethics. Writing about whether a lab animal can have dignity changed that: the 3Rs mostly answer how to reduce harm, not whether causing it is justified. Touring an animal facility and seeing well-cared-for animals showed me that good care and justified use are separate questions.",
+      "The human research sessions changed how I think about consent. Frameworks are written in response to harm and can still miss people, so I now look harder at who holds power in a study, like a client who feels grateful to a food-support program.",
+      "The research ethics board simulation showed me a habit to fix. My group ranked studies by instinct, then looked for a principle that fit. In my next course I will write down who is affected, the risks and benefits, and what the literature says before we decide.",
+    ],
+  },
+  "designing-analyzing-research": {
+    summary:
+      "This course was about what makes a research result trustworthy: study design, controls, replication and choosing the right method for the question. Using ALS as a running example, we compared model organisms, critiqued original papers, summarized clinical trials and wrote about how to fix the reproducibility crisis.",
+    selectedWork: [
+      {
+        title: "Clinical Trial Summaries",
+        task: "Summarize two published clinical trials: one on preventing RSV in healthy infants, and one on a drug for ALS.",
+        actions:
+          "Checked each summary line by line against the original paper, and kept to what each trial showed, not later news such as the ALS drug's later withdrawal from the market. I chose the RSV trial because of my work at SickKids.",
+        results: "I can now read a trial for what it shows rather than what is said about it.",
+        documents: [{ src: "/documents/clinical-trial-summaries.pdf", label: "Trial summaries" }],
+      },
+      {
+        title: "Research Paper Critique: Structured Abstract",
+        task: "Write a structured abstract (Background, Methods, Results, Conclusions) for a published ALS study.",
+        actions:
+          "Condensed a 2022 JAMA Neurology study into about 295 words. It tested whether a protein called TDP-43 building up in nerve bundles within muscle could help diagnose ALS during life. I tied each limitation to what the results could and could not support, using feedback from my first critique.",
+        results:
+          "I can now condense a dense paper into what a busy reader needs and judge whether a marker is useful for diagnosis.",
+        documents: [{ src: "/documents/research-paper-abstract.pdf", label: "Abstract" }],
+      },
+      {
+        title: "Model Organism Team Presentation: Yeast",
+        task: "With a randomly assigned team, present yeast as a model organism for ALS research (15 minutes plus a one-page handout).",
+        actions:
+          "Covered yeast's background and history, and replaced secondary web sources with primary journal and database citations in our shared reference library.",
+        results:
+          "I can now learn an unfamiliar model system quickly and cite primary sources. Yeast has no nervous system, yet it folds and clears proteins much as human cells do, so a model does not have to look like humans to be useful.",
+        documents: [{ src: "/documents/yeast-background-history-slides.pdf", label: "My slides" }],
+      },
+    ],
+    alsoInThisCourse: {
+      intro: "Beyond these three pieces, this course also included:",
+      topics: [
+        "Fields of biomedical research at Western",
+        "Clinical versus basic research",
+        "The reproducibility crisis (two short essays)",
+        "Qualitative research",
+        "Modern research methods",
+      ],
+    },
+    reflection: [
+      "I learned to judge a finding by whether it would hold up when repeated. CENTAUR, a small trial where a new drug slowed decline in ALS, was approved and later withdrawn when a larger trial failed to confirm it. The reproducibility sessions showed me the same problem in lab research, where vague methods and unpublished negative results make work hard to repeat.",
+      "My thinking was challenged on writing. I considered it a strength, but feedback on my essays said my sentence structure made my arguments hard to follow. My abstract, with its tight structure and word limit, was praised for clarity, which taught me that I focus on the ideas I want to get across and overlook how someone else will read them.",
+      "Going forward I check claims against the original paper, plan the statistics before collecting data, and read my writing aloud and ask a peer to review it before I submit.",
+    ],
+  },
+  "data-science": {
+    summary:
+      "This course taught me to analyze health data in R and to be sceptical of numbers before believing them. We learned why a summary statistic can hide the story, what a p-value can and can't tell you, and how to work out whether a positive test result is really positive.",
+    selectedWork: [
+      {
+        title: "Assignment: Critiquing a Cancer-Microbiome Paper and Its Replication",
+        task: "Critique a well-known cancer-microbiome paper and its independent replication, using R.",
+        actions:
+          "Looked at the hypothesis, confounders, expected effect size, and why the replication found a much smaller effect. The original reported an average 415-fold increase, but the median was only 3.15, so a few large values were likely pulling the average up.",
+        results:
+          "I can now read a headline number critically: check the mean against the median, the sample size, and how many comparisons were made.",
+        documents: [{ src: "/documents/microbiome-paper-critique.pdf", label: "Report" }],
+        links: [
+          {
+            label: "Open the R Markdown report",
+            href: "/documents/microbiome-paper-critique.html",
+          },
+        ],
+      },
+      {
+        title: "Does a Positive Rapid Test Mean You Have COVID?",
+        task: "Work out what a positive or negative rapid COVID test really tells you at different levels of prevalence.",
+        actions:
+          "Started with one million people in each scenario and counted true and false positives. At 1% prevalence, 5,000 of 10,000 cases are caught, but 4,950 healthy people also test positive, so a positive result is right only about half the time.",
+        results:
+          "I can now explain why a test's accuracy depends on who is being tested, which matters to any clinical or policy audience.",
+        table: {
+          caption: "Chance of having COVID after a test (assumes the test catches half of cases)",
+          columns: ["Scenario", "If positive", "If negative"],
+          rows: [
+            ["1% prevalence, no symptoms", "50.25%", "0.51%"],
+            ["1% prevalence, symptoms", "84.03%", "2.58%"],
+            ["10% prevalence, no symptoms", "91.74%", "5.29%"],
+            ["10% prevalence, symptoms", "99.01%", "33.44%"],
+          ],
+          note: "Specificity set at 99.5%, as in my R code.",
+        },
+      },
+      {
+        title: "Learning R and the Oral R Test",
+        task: "Learn the basics of R and reason through code in a one-on-one oral test (5 to 7 minutes, pencil and paper, reasoning valued over exact syntax).",
+        actions: "Details to be added.",
+        results: "Details to be added.",
+      },
+    ],
+    alsoInThisCourse: {
+      intro: "Beyond these three pieces, this course also included:",
+      topics: [
+        "R basics",
+        "Anscombe's quartet",
+        "P-values and their limits",
+        "Conditional probability and Bayes",
+        "Power and sample size",
+        "Multiple testing",
+        "Clustering and principal component analysis",
+        "Compositional data",
+      ],
+    },
+    reflection: [
+      "The piece that stuck with me compared the same data from two studies. The original reported an average 415-fold increase, but the median was only 3.15, and the replication found an average of about 5. Same data, two different stories.",
+      "It taught me to plot the data and ask who a number describes before I believe it. The test-accuracy exercise showed the same thing: a positive result means very different things depending on who was tested.",
     ],
   },
 };
