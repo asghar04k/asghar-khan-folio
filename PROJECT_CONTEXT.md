@@ -100,8 +100,9 @@ that is actually correct. Two ways to verify instead of guessing:
 Nav is grouped as **"Courses & Seminars"** and **"Lab & Journal Club"** (not 5
 separate top-level items — this was a deliberate restructure per user request,
 matching how the real program groups things). `/mms` index page is a fast "story"
-format: a stat strip (8 courses / 3 rotations / 9-week bootcamp / 1 capstone team)
-+ a 5-step numbered journey, meant to be readable in 20–30 seconds.
+format: a stat strip (8 courses / 3 rotations / 9-week bootcamp / 1 capstone team),
+a featured "Drug policy simulation" card (links to the Science Policy course)
++ a numbered journey, meant to be readable in 20–30 seconds.
 
 **Courses system** (`src/content/portfolio.ts`):
 - `mmsCourses`: array of `{slug, title, description, active: boolean}`. Order is
@@ -112,10 +113,15 @@ format: a stat strip (8 courses / 3 rotations / 9-week bootcamp / 1 capstone tea
   Artifact/Reflection view on `/mms/courses/$slug`.
 - `active: false` courses render as dulled, unclickable "Coming soon" cards on the
   courses index (`mms.courses.index.tsx`) — dashed border, greyscale, no `<Link>`.
-- **Current state**: `communicating-science` (9501) and
-  `academic-integrity-professionalism` (9505) are fully built. `science-policy`
-  (9503) is marked `active: true` but **has no `courseDetails` entry yet** — it
-  currently just shows the placeholder. The other 5 courses are `active: false`.
+- **Current state (Dec 2026)**: six courses are active and built: `communicating-science`,
+  `academic-integrity-professionalism`, `science-policy` (summer; already presented,
+  do not rewrite), and `ethical-research-practices`, `designing-analyzing-research`,
+  `data-science` (fall; each has a short `summary`, exactly 3 selected work items,
+  plain-text topics, a reflection). Two stay greyed "Coming soon":
+  `research-excellence-diversity`, `ip-implementation-commercialization`.
+- `CourseDetail.summary` is optional and renders as "What this course was about"
+  above Selected Work. `SelectedWorkItem` also supports `video` (mp4 + poster) and
+  `table` (caption/columns/rows/note).
 
 **`SelectedWorkItem` type** (one entry per Task/My Actions/Results block):
 ```ts
@@ -210,34 +216,50 @@ treatment:
 
 ## Outstanding open items (ask the user, don't guess)
 
-1. **9501 Self-Reflection** is still vague about the closing debate — user was
-   asked what the debate topic/assigned position was and what actually changed
-   their mind, but never answered. Current text just says "having our own research
-   change my mind on the issue" with no specifics.
-2. **"Beyond the Abstract" podcast** (9501, third Selected Work entry): structure
-   and player are built, but (a) the MP3 hasn't been uploaded, (b) don't know the
-   research article covered, group members, or Asghar's specific contribution —
-   Actions/Results are still literal "to be added" placeholder text.
-3. **Science Policy (9503)** has no content yet — needs a full
-   `courseDetails["science-policy"]` entry once the user sends material.
-4. **Journal Club** (paired with Lab Bootcamp on `/mms/lab`) is still a bare
-   placeholder — no real session details given yet.
-5. **5 remaining MMS courses** (Designing/Analyzing Research, Ethical Research
-   Practices, Data Science, Research Excellence Through Diversity, IP/
-   Commercialization) have zero content, shown as greyed "Coming soon."
-6. **Rotations & Capstone pages** — still the original placeholder scaffold, never
-   built out this session.
-7. **Resume page** — still just a "Request the PDF" mailto link + text summary; no
-   actual resume PDF has ever been uploaded/embedded despite being planned.
-8. **Awards page** — Clifton Strengths top 5 and any certifications are still
-   unconfirmed/placeholder.
-9. **Bioethics practicum section** — still waiting on photos from the Centre's
-   launch event and a photo with Dr. Jacob Shelley.
-10. **URSA/Leadership section** — still waiting on photos from the Indigenous
-    Talking Circle and the LinkedIn headshots event (have the Symposium photos
-    already).
-11. Confirm whether the **Vercel deploy** was completed successfully.
-12. Confirm current status of the **Lovable subscription** decision.
+Dec 2026 term update (PRs 1, 3 to 8 merged; PR 2 skipped on purpose because the
+summer courses were already presented):
+
+- **New MMS pages**: `/mms/rotations` is an index; details at `/mms/rotations/$slug`
+  (`basic-science`, `community-engaged-learning`, `clinical-science`) from
+  `mmsRotations`. `/mms/capstone` is built from `mmsCapstone`. `/mms/seminars` has a
+  Fall term block from `seminarFall`. AGE-WELL 2026 poster is the first entry on
+  `/research` (personal site content, not MMS).
+- **Source package** `_handoff/` is local only and git-excluded. Never publish
+  anything from folders named `_needs-permission`, `_needs-approval`,
+  `_outdated-do-not-use`, `_source-text`.
+- **Writing rules for new MMS copy**: no em dashes, no course codes, no personal
+  names (classmates, instructors, supervisors, speakers), no grades, short and
+  scannable, "our team's systematic review", write "Details to be added." instead
+  of inventing facts.
+
+Still waiting on the user:
+1. **Data Science**: item 2 and item 3 (Learning R / Oral R Test) details and the reflection.
+2. **Ethical Research Practices**: confirm the 3Rs video; circular-dichroism video link.
+3. **Community rotation**: corrected infographic (typo "Relfecting" in source),
+   design options, Dec 11 presentation (post only without names), winter plans.
+4. **Basic science rotation**: confirm the website rebuild was Asghar's own work.
+5. **Clinical rotation**: confirm site, schedule and onboarding (text is from his Dec video).
+6. **Capstone**: short title, extra role details, whether the Milestone 2 paper may be posted.
+7. **Seminars**: third fall featured item (conflict session, debate, or LinkedIn post);
+   which summer session becomes a lightning card (max 3 featured per term; summer has 4);
+   goal video needs a re-export without teammates' names or name tags.
+8. **Drug policy simulation**: confirm it means the Science Policy project; optional
+   summary on that page; career line in reflection.
+9. **AGE-WELL**: confirm title, date (Nov 3, 2026), travel award link and amount.
+10. **Science Policy PDFs** (`sgba-literature-review.pdf`, `sgba-solutions.pdf`) still
+    carry a course code in the PDF text; redact if wanted.
+11. **Vercel Preview env**: `VITE_SITE_MODE=mms` must be set for previews of the MMS project.
+
+Older items (still open unless noted):
+
+1. **9501 Self-Reflection** debate specifics (topic, assigned position, what changed their mind).
+2. **"Beyond the Abstract" podcast** MP3 and details.
+3. **Journal Club** (on `/mms/lab`) is still a placeholder.
+4. **Resume page**: a resume PDF now exists in `public/documents/`; confirm it is current.
+5. **Awards page**: certifications and Clifton Strengths confirmation.
+6. **Bioethics practicum** photos from the Centre's launch event.
+7. **URSA/Leadership** photos from the Indigenous Talking Circle and headshots event.
+8. Confirm status of the **Lovable subscription** decision.
 
 ## Quick reference: verifying a change before committing
 
