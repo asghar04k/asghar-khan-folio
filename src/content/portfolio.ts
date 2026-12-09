@@ -1280,6 +1280,69 @@ export const mmsCapstone = {
   fields: ["Task", "Action", "Result", "Reflection"],
 };
 
+export const seminarFall = {
+  title: "Career Development and Communication Skills",
+  term: "Fall term",
+  summary:
+    "A weekly seminar on the career and communication side of research, plus a passport of campus research seminars. My focus this term was explaining where I'm headed and what I'm learning from each part of the program, in plain language.",
+  featured: [
+    {
+      slug: "fall-goal",
+      title: "My goal: get evidence to the people who need it most",
+      kind: "Video",
+      setup: "A short video pitching one story that connects every part of the program.",
+      whatIDid:
+        "I named my goal for the year: learning how to move evidence from the lab and the literature to the people who need it most. I built it across three strands and walked through each rotation and our team's systematic review.",
+      strands: [
+        {
+          label: "Science",
+          text: "How evidence is made and how strong it is. Lab rotation and our team's systematic review.",
+        },
+        {
+          label: "Community",
+          text: "Why people do or don't use care. Community rotation and clinic visits.",
+        },
+        {
+          label: "Communication",
+          text: "Explaining it in plain words. The lab website, the infographic and this video.",
+        },
+      ],
+      whatStuck: "Services only help if people trust them.",
+      note: "The video itself will be added after review.",
+    },
+    {
+      slug: "fall-passport",
+      title: "Seminar passport and reflection",
+      kind: "Reflection",
+      setup:
+        "The passport asks for a set number of research seminars across campus, each with a short reflection.",
+      attended: [
+        { date: "Oct 15", text: "Memorial lecture at the medical school." },
+        {
+          date: "Nov 12",
+          text: "History of medicine visiting lecture on plague, smallpox and HIV outbreaks over five centuries.",
+        },
+        {
+          date: "Nov 13",
+          text: "Seminar-course session on HIV/AIDS in Africa from a global health view, with a debate on a documentary.",
+        },
+      ],
+      whatIDid:
+        "The history lecture changed how I think about where diseases come from. Each outbreak spread along routes of trade, slavery and colonial exploitation, and scientists only find pathogens where they choose to sample, so origin stories carry bias.",
+      whatStuck:
+        "I can now ask whose populations are missing from my own data. Adherence, funding and drug supply matter as much as the biology, which links straight to our team's review on access to mental health care.",
+    },
+    {
+      slug: "fall-third",
+      title: "Third featured item",
+      kind: "To be added",
+      setup: "Details to be added.",
+      whatIDid: "Details to be added.",
+      whatStuck: "Details to be added.",
+    },
+  ],
+};
+
 export const mmsSeminars = [
   {
     title: "Interdisciplinary Skill Development",
