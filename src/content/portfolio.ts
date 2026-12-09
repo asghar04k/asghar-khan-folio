@@ -1083,22 +1083,157 @@ export const courseDetails: Record<string, CourseDetail> = {
   },
 };
 
+export type RotationDeliverable = {
+  title: string;
+  body: string;
+  image?: { src: string; alt: string };
+  link?: { label: string; href: string };
+  pairs?: { src: string; alt: string; caption: string }[];
+  steps?: { label: string; text: string }[];
+  stats?: { value: string; label: string }[];
+};
+
 export type MmsRotation = {
+  slug: string;
   title: string;
   description: string;
   partner?: string;
+  /** Short badge shown on the card and the page, for example "Starting January 2027". */
+  status?: string;
+  summary: string;
+  doingHeading: string;
+  doing: string[];
+  learning?: string;
+  deliverables: RotationDeliverable[];
+  photos?: { src: string; alt: string; caption: string }[];
   note?: string;
   certifications?: { title: string; pdf: string }[];
+  reflection: string[];
+  comingNote?: string;
 };
 
 export const mmsRotations: MmsRotation[] = [
-  { title: "Basic Science Rotation", description: "Laboratory placement." },
-  { title: "Clinical Science Rotation", description: "Clinical setting placement." },
   {
+    slug: "basic-science",
+    title: "Basic Science Rotation",
+    description:
+      "A placement in the Khokhar Lab at Western, which studies why addiction and serious mental illness so often occur together.",
+    partner: "Khokhar Lab, Western University",
+    summary:
+      "I joined the Khokhar Lab with my capstone team. The lab studies why addiction and serious mental illness so often occur together, and how substance use changes brain function and behaviour. We watched how brain tissue is prepared for study, and I rebuilt the lab's public website.",
+    doingHeading: "What I did",
+    doing: [
+      "Observed how brain tissue is prepared for study, from preserving it to slicing it thin for imaging.",
+      "Took part in lab meetings and saw the lab's 3D printing work.",
+      "Rebuilt the lab's public website, whose news and publications had not been updated since 2024.",
+    ],
+    deliverables: [
+      {
+        title: "The new lab website",
+        body: "A full refresh of an old Google Site: a plain-language research question, profile cards for the team, every paper in one place, and paths for students who want to join.",
+        image: {
+          src: "/images/mms-rotations/khokhar-website-home.jpg",
+          alt: "Home page of the new Khokhar Lab website, with a one-line mission and lab statistics",
+        },
+        link: { label: "Visit khokharlab.com", href: "https://khokharlab.com" },
+        stats: [
+          { value: "89", label: "papers listed, newest first" },
+          { value: "28", label: "current members featured" },
+          { value: "25", label: "alumni added" },
+        ],
+      },
+      {
+        title: "Before and after",
+        body: "What changed, page by page. I can now take a dense, outdated site and rebuild it so a non-specialist can follow the science.",
+        pairs: [
+          {
+            src: "/images/mms-rotations/khokhar-website-before-after-1-home.jpg",
+            alt: "Home page before and after",
+            caption:
+              "Home: static banner and blocks of text became a video header, a one-line mission and lab stats.",
+          },
+          {
+            src: "/images/mms-rotations/khokhar-website-before-after-2-research.jpg",
+            alt: "Research page before and after",
+            caption:
+              "Research: one dense paragraph of jargon became a plain-language question and featured papers.",
+          },
+          {
+            src: "/images/mms-rotations/khokhar-website-before-after-4-publications.jpg",
+            alt: "Publications page before and after",
+            caption:
+              "Publications: a plain list that stopped in 2024 became all 89 papers with featured cards.",
+          },
+          {
+            src: "/images/mms-rotations/khokhar-website-before-after-6-gallery.jpg",
+            alt: "Gallery page before and after",
+            caption: 'Gallery: a single "click here" link became photos and videos on the page.',
+          },
+        ],
+      },
+      {
+        title: "What I observed: preparing brain tissue",
+        body: "Four steps that turn a brain into something you can examine under a microscope.",
+        steps: [
+          {
+            label: "Preserve",
+            text: "Blood is replaced with a fixative that keeps the brain intact.",
+          },
+          { label: "Protect", text: "A sugar solution protects the tissue from ice damage." },
+          { label: "Store", text: "The tissue is frozen until it is needed." },
+          { label: "Examine", text: "It is sliced into thin sections for staining and imaging." },
+        ],
+      },
+    ],
+    reflection: [
+      "I saw how much planning goes into one result you can trust, which connects directly to what I learned in my research design course.",
+      "The website was my way of making the lab's science easier for the public to follow, which matches my goal of getting evidence to the people who need it.",
+      "Next, our team hopes to try hands-on brain sectioning under supervision and explore further collaboration with the lab.",
+    ],
+  },
+  {
+    slug: "community-engaged-learning",
     title: "Community Engaged Learning Rotation",
-    description: "Community partner placement.",
+    description:
+      "A placement with Merrymount, a family support and crisis centre in London and St. Thomas.",
     partner: "Merrymount",
-    note: "Early stage. Completed Merrymount's online orientation and training modules.",
+    summary:
+      "Merrymount is a family support and crisis centre that has served children and families in London and St. Thomas, Ontario, for over 150 years. With my capstone team, I helped design a resource for parents and started projects to help the agency grow its programs.",
+    doingHeading: "What I did",
+    doing: [
+      "Designed an infographic that shows parents how Merrymount's parenting programs connect. It is finished and in use.",
+      "Started an environmental scan of attachment-focused programs around the world for children aged 0 to 6.",
+      "Started an anti-racism resource to help staff talk with children and parents about racism.",
+      "Toured the London and St. Thomas sites, including day treatment and an overnight unit for children.",
+      "Presenting the rotation to the program on December 11.",
+    ],
+    deliverables: [
+      {
+        title: "Secure Roots program flow infographic",
+        body: "The agency wanted families to see at a glance how its attachment-based parenting programs connect. We showed five design options, then revised the chosen one with our agency supervisor: rewording the descriptions, renaming the first program so the flow reads in order, moving the registration code and adding the logo as a watermark. The supervisor shared it with a colleague who found it very helpful, and mentioned we might make another.",
+        image: {
+          src: "/images/mms-rotations/merrymount-secure-roots-infographic.jpg",
+          alt: "Secure Roots Program Flow infographic showing three connected parenting programs",
+        },
+      },
+      {
+        title: "Mid-year presentation",
+        body: "Presentation on December 11. Details to be added.",
+      },
+    ],
+    photos: [
+      {
+        src: "/images/mms-rotations/merrymount-team-at-centre.jpg",
+        alt: "My community rotation team in front of the Merrymount wall",
+        caption: "My community rotation team at Merrymount.",
+      },
+      {
+        src: "/images/mms-rotations/merrymount-lobby.jpg",
+        alt: "The Merrymount lobby",
+        caption: "The Merrymount lobby.",
+      },
+    ],
+    note: "I also completed Merrymount's online orientation and training modules.",
     certifications: [
       {
         title: "Merrymount Orientation 2025",
@@ -1113,6 +1248,29 @@ export const mmsRotations: MmsRotation[] = [
         pdf: "/documents/merrymount-health-safety-certificate.pdf",
       },
     ],
+    reflection: [
+      "A program existing isn't the same as people using it. We went to observe a parenting group and no families came, and after repeated empty sessions our team and supervisor agreed to stop attending. It made our capstone question real: mistrust and other barriers decide who walks through the door.",
+      "Winter plans and deadlines: details to be added.",
+    ],
+  },
+  {
+    slug: "clinical-science",
+    title: "Clinical Science Rotation",
+    description: "A placement in psychiatry at a London hospital, starting in January.",
+    status: "Starting January 2027",
+    summary:
+      "My clinical rotation starts in January 2027 in psychiatry at Victoria Hospital (London Health Sciences Centre), with a team working in child and adolescent mental health and addictions. I will do it with my capstone team, and I did clinical ethics rounds at this hospital in my undergraduate degree.",
+    doingHeading: "What I'll be doing",
+    doing: [
+      "Updating a literature review.",
+      "Writing a manuscript to submit to a journal.",
+      "Observing in clinic on Thursdays, about 4 hours a week.",
+    ],
+    learning:
+      "I want to learn how clinicians build trust in a short visit, which links to the mistrust theme in our capstone.",
+    deliverables: [],
+    reflection: [],
+    comingNote: "Coming in April: artifacts and a reflection will be added after the rotation.",
   },
 ];
 
