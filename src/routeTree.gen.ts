@@ -28,6 +28,8 @@ import { Route as MmsRotationsRouteImport } from './routes/mms.rotations'
 import { Route as MmsSeminarsRouteImport } from './routes/mms.seminars'
 import { Route as MmsCoursesIndexRouteImport } from './routes/mms.courses.index'
 import { Route as MmsCoursesSlugRouteImport } from './routes/mms.courses.$slug'
+import { Route as MmsRotationsIndexRouteImport } from './routes/mms.rotations.index'
+import { Route as MmsRotationsSlugRouteImport } from './routes/mms.rotations.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -124,6 +126,16 @@ const MmsCoursesSlugRoute = MmsCoursesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => MmsCoursesRoute,
 } as any)
+const MmsRotationsIndexRoute = MmsRotationsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MmsRotationsRoute,
+} as any)
+const MmsRotationsSlugRoute = MmsRotationsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => MmsRotationsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -140,11 +152,13 @@ export interface FileRoutesByFullPath {
   '/mms/capstone': typeof MmsCapstoneRoute
   '/mms/courses': typeof MmsCoursesRouteWithChildren
   '/mms/lab': typeof MmsLabRoute
-  '/mms/rotations': typeof MmsRotationsRoute
+  '/mms/rotations': typeof MmsRotationsRouteWithChildren
   '/mms/seminars': typeof MmsSeminarsRoute
   '/mms/': typeof MmsIndexRoute
   '/mms/courses/$slug': typeof MmsCoursesSlugRoute
+  '/mms/rotations/$slug': typeof MmsRotationsSlugRoute
   '/mms/courses/': typeof MmsCoursesIndexRoute
+  '/mms/rotations/': typeof MmsRotationsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -159,11 +173,12 @@ export interface FileRoutesByTo {
   '/volunteering': typeof VolunteeringRoute
   '/mms/capstone': typeof MmsCapstoneRoute
   '/mms/lab': typeof MmsLabRoute
-  '/mms/rotations': typeof MmsRotationsRoute
   '/mms/seminars': typeof MmsSeminarsRoute
   '/mms': typeof MmsIndexRoute
   '/mms/courses/$slug': typeof MmsCoursesSlugRoute
+  '/mms/rotations/$slug': typeof MmsRotationsSlugRoute
   '/mms/courses': typeof MmsCoursesIndexRoute
+  '/mms/rotations': typeof MmsRotationsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -181,11 +196,13 @@ export interface FileRoutesById {
   '/mms/capstone': typeof MmsCapstoneRoute
   '/mms/courses': typeof MmsCoursesRouteWithChildren
   '/mms/lab': typeof MmsLabRoute
-  '/mms/rotations': typeof MmsRotationsRoute
+  '/mms/rotations': typeof MmsRotationsRouteWithChildren
   '/mms/seminars': typeof MmsSeminarsRoute
   '/mms/': typeof MmsIndexRoute
   '/mms/courses/$slug': typeof MmsCoursesSlugRoute
+  '/mms/rotations/$slug': typeof MmsRotationsSlugRoute
   '/mms/courses/': typeof MmsCoursesIndexRoute
+  '/mms/rotations/': typeof MmsRotationsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -208,7 +225,9 @@ export interface FileRouteTypes {
     | '/mms/seminars'
     | '/mms/'
     | '/mms/courses/$slug'
+    | '/mms/rotations/$slug'
     | '/mms/courses/'
+    | '/mms/rotations/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -223,11 +242,12 @@ export interface FileRouteTypes {
     | '/volunteering'
     | '/mms/capstone'
     | '/mms/lab'
-    | '/mms/rotations'
     | '/mms/seminars'
     | '/mms'
     | '/mms/courses/$slug'
+    | '/mms/rotations/$slug'
     | '/mms/courses'
+    | '/mms/rotations'
   id:
     | '__root__'
     | '/'
@@ -248,7 +268,9 @@ export interface FileRouteTypes {
     | '/mms/seminars'
     | '/mms/'
     | '/mms/courses/$slug'
+    | '/mms/rotations/$slug'
     | '/mms/courses/'
+    | '/mms/rotations/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -400,6 +422,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MmsCoursesSlugRouteImport
       parentRoute: typeof MmsCoursesRoute
     }
+    '/mms/rotations/': {
+      id: '/mms/rotations/'
+      path: '/'
+      fullPath: '/mms/rotations/'
+      preLoaderRoute: typeof MmsRotationsIndexRouteImport
+      parentRoute: typeof MmsRotationsRoute
+    }
+    '/mms/rotations/$slug': {
+      id: '/mms/rotations/$slug'
+      path: '/$slug'
+      fullPath: '/mms/rotations/$slug'
+      preLoaderRoute: typeof MmsRotationsSlugRouteImport
+      parentRoute: typeof MmsRotationsRoute
+    }
   }
 }
 
@@ -417,11 +453,25 @@ const MmsCoursesRouteWithChildren = MmsCoursesRoute._addFileChildren(
   MmsCoursesRouteChildren,
 )
 
+interface MmsRotationsRouteChildren {
+  MmsRotationsSlugRoute: typeof MmsRotationsSlugRoute
+  MmsRotationsIndexRoute: typeof MmsRotationsIndexRoute
+}
+
+const MmsRotationsRouteChildren: MmsRotationsRouteChildren = {
+  MmsRotationsSlugRoute: MmsRotationsSlugRoute,
+  MmsRotationsIndexRoute: MmsRotationsIndexRoute,
+}
+
+const MmsRotationsRouteWithChildren = MmsRotationsRoute._addFileChildren(
+  MmsRotationsRouteChildren,
+)
+
 interface MmsRouteChildren {
   MmsCapstoneRoute: typeof MmsCapstoneRoute
   MmsCoursesRoute: typeof MmsCoursesRouteWithChildren
   MmsLabRoute: typeof MmsLabRoute
-  MmsRotationsRoute: typeof MmsRotationsRoute
+  MmsRotationsRoute: typeof MmsRotationsRouteWithChildren
   MmsSeminarsRoute: typeof MmsSeminarsRoute
   MmsIndexRoute: typeof MmsIndexRoute
 }
@@ -430,7 +480,7 @@ const MmsRouteChildren: MmsRouteChildren = {
   MmsCapstoneRoute: MmsCapstoneRoute,
   MmsCoursesRoute: MmsCoursesRouteWithChildren,
   MmsLabRoute: MmsLabRoute,
-  MmsRotationsRoute: MmsRotationsRoute,
+  MmsRotationsRoute: MmsRotationsRouteWithChildren,
   MmsSeminarsRoute: MmsSeminarsRoute,
   MmsIndexRoute: MmsIndexRoute,
 }
