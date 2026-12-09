@@ -33,7 +33,7 @@ const journey = [
   {
     to: "/mms/courses",
     label: "Courses & Seminars",
-    note: "Coursework in research design, ethics, and science communication, plus a weekly seminar series.",
+    note: "Coursework in research design, ethics, data science, and science communication, plus a weekly seminar series across two terms.",
   },
   {
     to: "/mms/lab",
@@ -48,7 +48,7 @@ const journey = [
   {
     to: "/mms/capstone",
     label: "Capstone",
-    note: "A team project tackling access to care for marginalized populations.",
+    note: "Our team's systematic review on mistrust and access to mental health care.",
   },
 ] as const;
 

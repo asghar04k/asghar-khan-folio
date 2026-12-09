@@ -515,7 +515,7 @@ export type Certification = {
   reflection: string;
 };
 
-// Completed as part of MEDSCIEN 9700 (Interdisciplinary Skill Development), duplicated
+// Completed as part of the summer seminar series (Interdisciplinary Skill Development), duplicated
 // here as short entries; the full certificate and reflection live on the Seminars page.
 export const certifications: Certification[] = [
   {
