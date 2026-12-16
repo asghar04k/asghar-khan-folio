@@ -721,6 +721,7 @@ export type SelectedWorkItem = {
   links?: { label: string; href: string }[];
   video?: { src: string; poster?: string; caption: string };
   table?: { caption: string; columns: string[]; rows: string[][]; note?: string };
+  substack?: { embed: string; href: string };
 };
 
 export type CourseDetail = {
@@ -954,6 +955,10 @@ export const courseDetails: Record<string, CourseDetail> = {
         results:
           "I can now take a clear, defended position for a public audience, and I now check length and add an AI-use statement before I submit.",
         documents: [{ src: "/documents/animal-investigation-blog.pdf", label: "Blog post" }],
+        substack: {
+          embed: "https://asghar560499.substack.com/embed/p/can-a-lab-animal-have-dignity",
+          href: "https://asghar560499.substack.com/p/can-a-lab-animal-have-dignity",
+        },
       },
       {
         title: "Community Research Ethics Case Study",

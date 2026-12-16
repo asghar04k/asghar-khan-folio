@@ -120,8 +120,29 @@ function CourseDetailPage() {
                       w.audio ||
                       w.video ||
                       w.table ||
+                      w.substack ||
                       w.heroImage) && (
                       <div className="flex flex-col gap-4">
+                        {w.substack && (
+                          <figure className="overflow-hidden rounded-2xl border border-border bg-white">
+                            <iframe
+                              src={w.substack.embed}
+                              title={`${w.title} on Substack`}
+                              loading="lazy"
+                              className="h-[360px] w-full border-0"
+                            />
+                            <figcaption className="border-t border-border px-4 py-2 text-center text-xs text-muted-foreground">
+                              <a
+                                href={w.substack.href}
+                                target="_blank"
+                                rel="noreferrer noopener"
+                                className="inline-flex items-center gap-1 hover:text-primary"
+                              >
+                                Published on Substack <ExternalLink className="h-3 w-3" />
+                              </a>
+                            </figcaption>
+                          </figure>
+                        )}
                         {w.video && (
                           <figure className="overflow-hidden rounded-2xl border border-border bg-card">
                             <video
