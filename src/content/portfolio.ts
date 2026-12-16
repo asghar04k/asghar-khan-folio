@@ -1150,12 +1150,14 @@ export const mmsRotations: MmsRotation[] = [
       "A placement in the Khokhar Lab at Western, which studies why addiction and serious mental illness so often occur together.",
     partner: "Khokhar Lab, Western University",
     summary:
-      "I joined the Khokhar Lab with my capstone team. The lab studies why addiction and serious mental illness so often occur together, and how substance use changes brain function and behaviour. We watched how brain tissue is prepared for study, and I rebuilt the lab's public website.",
+      "I joined the Khokhar Lab with my capstone team. The lab studies why addiction and serious mental illness so often occur together, and how substance use changes brain function and behaviour. We learned how brain tissue is prepared for study, took part in the steps that follow perfusion, sat in on lab meetings, and I rebuilt the lab's public website.",
     doingHeading: "What I did",
     doing: [
-      "Observed how brain tissue is prepared for study, from preserving it to slicing it thin for imaging.",
-      "Took part in lab meetings and saw the lab's 3D printing work.",
-      "Rebuilt the lab's public website, whose news and publications had not been updated since 2024.",
+      "Started with a needs assessment with Dr. Jibran Khokhar and his lab manager, which set our deliverable: a full rebuild of the lab's public website.",
+      "Observed perfusion, then, under the supervision of a lab member, helped move fixed brains into a sucrose solution and freeze them on dry ice for storage at -80°C.",
+      "Sat in on lab meetings, including a practice talk on how repeated cannabis vapour exposure affects movement and body temperature in mice, and saw the 3D-printed equipment the lab builds for its own experiments.",
+      "Rebuilt the lab's public website, whose news and publications had not been updated since 2024, and delivered it on December 7.",
+      "Presented the rotation to the program with my team as \"Caught in the Midbrain\".",
     ],
     deliverables: [
       {
@@ -1220,20 +1222,82 @@ export const mmsRotations: MmsRotation[] = [
         ],
       },
       {
-        title: "What I observed: preparing brain tissue",
-        body: "Four steps that turn a brain into something you can examine under a microscope.",
+        title: "Preparing brain tissue: what we saw and did",
+        body: "Four steps that turn a brain into something you can examine under a microscope. Perfusion is done by trained lab members; our team helped with the steps after it under supervision.",
         steps: [
           {
-            label: "Preserve",
+            label: "Preserve (observed)",
             text: "Blood is replaced with a fixative that keeps the brain intact.",
           },
-          { label: "Protect", text: "A sugar solution protects the tissue from ice damage." },
-          { label: "Store", text: "The tissue is frozen until it is needed." },
-          { label: "Examine", text: "It is sliced into thin sections for staining and imaging." },
+          {
+            label: "Protect (hands-on)",
+            text: "We moved the fixed brains into a sugar solution that protects them from ice damage.",
+          },
+          {
+            label: "Store (hands-on)",
+            text: "We froze the brains on dry ice, wrapped them and stored them at -80°C.",
+          },
+          {
+            label: "Examine (next step)",
+            text: "The brain is sliced into thin sections to check that a fluorescent sensor sits in the right region before any data are analysed.",
+          },
+        ],
+      },
+      {
+        title: "What the lab's data looks like",
+        body: "Two examples of what this preparation makes possible.",
+        pairs: [
+          {
+            src: "/images/mms-rotations/khokhar-brain-section.jpg",
+            alt: "A thin brain section glowing green under a fluorescence microscope",
+            caption:
+              "A brain section under the microscope. The green signal shows where a fluorescent calcium sensor is expressed, which the lab checks before analysing any recordings.",
+          },
+          {
+            src: "/images/mms-rotations/khokhar-cluster-plot.jpg",
+            alt: "A colourful cluster plot with groups of points labelled 0 to 31",
+            caption:
+              "A cluster plot from the lab's analysis work, grouping cells with similar profiles so patterns across thousands of cells can be seen at once.",
+          },
         ],
       },
     ],
     photos: [
+      {
+        src: "/images/mms-rotations/khokhar-team-at-bench.jpg",
+        alt: "My capstone team smiling at a lab bench in the Khokhar Lab",
+        caption: "My team at the bench during tissue preparation.",
+      },
+      {
+        src: "/images/mms-rotations/khokhar-asghar-at-bench.jpg",
+        alt: "Me working at a lab bench in the Khokhar Lab",
+        caption: "Getting hands-on with the steps after perfusion.",
+      },
+      {
+        src: "/images/mms-rotations/khokhar-teammate-freezing-step.jpg",
+        alt: "A teammate in gloves holding a foil-wrapped sample at the bench",
+        caption: "Wrapping a frozen sample in foil before storage.",
+      },
+      {
+        src: "/images/mms-rotations/khokhar-dry-ice-freezing.jpg",
+        alt: "Labelled tubes standing in a box of dry ice",
+        caption: "Freezing on dry ice, before storage at -80°C.",
+      },
+      {
+        src: "/images/mms-rotations/khokhar-cryostat.jpg",
+        alt: "A cryostat used to cut frozen tissue into thin sections",
+        caption: "The cryostat that cuts frozen tissue into thin sections.",
+      },
+      {
+        src: "/images/mms-rotations/khokhar-slides.jpg",
+        alt: "A tray of labelled microscope slides with stained tissue sections",
+        caption: "Sections mounted on slides, ready for staining and imaging.",
+      },
+      {
+        src: "/images/mms-rotations/khokhar-microscope.jpg",
+        alt: "A microscope with a slide on the stage",
+        caption: "The microscope used to image the sections.",
+      },
       {
         src: "/images/mms-rotations/khokhar-lab-coat.jpg",
         alt: "A white lab coat covered in handwritten notes and drawings, with a large Khokhar Lab logo on the back",
@@ -1243,7 +1307,8 @@ export const mmsRotations: MmsRotation[] = [
     reflection: [
       "I saw how much planning goes into one result you can trust, which connects directly to what I learned in my research design course.",
       "The website was my way of making the lab's science easier for the public to follow, which matches my goal of getting evidence to the people who need it.",
-      "Next, our team hopes to try hands-on brain sectioning under supervision and explore further collaboration with the lab.",
+      "At a lab meeting, Dr. Khokhar and the team pushed a presenter to explain why the findings matter beyond the lab and to walk the audience through one result at a time. It was the same lesson I was applying to the website: research only reaches people if they can follow it.",
+      "Next, our team hopes to try hands-on sectioning under supervision. Dr. Khokhar also suggested we write up our rotation and what it meant to us, so we are each brainstorming ideas over the break to bring to him in January.",
     ],
   },
   {
@@ -1260,7 +1325,7 @@ export const mmsRotations: MmsRotation[] = [
       "Started an environmental scan of attachment-focused programs around the world for children aged 0 to 6.",
       "Started an anti-racism resource to help staff talk with children and parents about racism.",
       "Toured the London and St. Thomas sites, including day treatment and an overnight unit for children.",
-      "Presenting the rotation to the program on December 11.",
+      "Presented the rotation to the program on December 11.",
     ],
     deliverables: [
       {
@@ -1273,7 +1338,7 @@ export const mmsRotations: MmsRotation[] = [
       },
       {
         title: "Mid-year presentation",
-        body: "Presentation on December 11. Details to be added.",
+        body: "On December 11, our team presented the rotation to the program, including the Secure Roots infographic and the projects we will continue with the agency in the winter term.",
       },
     ],
     photos: [
@@ -1281,6 +1346,16 @@ export const mmsRotations: MmsRotation[] = [
         src: "/images/mms-rotations/merrymount-team-at-centre.jpg",
         alt: "My community rotation team in front of the Merrymount wall",
         caption: "My community rotation team at Merrymount.",
+      },
+      {
+        src: "/images/mms-rotations/merrymount-team-holiday.jpg",
+        alt: "My community rotation team at a holiday display",
+        caption: "My team at the end of the fall term.",
+      },
+      {
+        src: "/images/mms-rotations/st-thomas-city-hall.jpg",
+        alt: "St. Thomas city hall on a sunny day",
+        caption: "St. Thomas, home to Merrymount's second site.",
       },
       {
         src: "/images/mms-rotations/merrymount-lobby.jpg",
@@ -1305,7 +1380,7 @@ export const mmsRotations: MmsRotation[] = [
     ],
     reflection: [
       "A program existing isn't the same as people using it. We went to observe a parenting group and no families came, and after repeated empty sessions our team and supervisor agreed to stop attending. It made our capstone question real: mistrust and other barriers decide who walks through the door.",
-      "Winter plans and deadlines: details to be added.",
+      "In the winter term, our team will continue the environmental scan and the anti-racism resource for the agency.",
     ],
   },
   {
@@ -1395,6 +1470,26 @@ export const mmsCapstone = {
       note: "Milestone 2: how often each barrier appeared across the 144 studies.",
       src: "/images/mms-capstone/review-barriers-chart.jpg",
       alt: "Bar chart of barriers by number of studies, led by stigma in 95 studies, cultural fit or safety in 73, discrimination or racism in 64 and mistrust in 51",
+    },
+  ],
+  papers: [
+    {
+      title: "Milestone 2: Systematic review",
+      note: "Our team's full review paper (44 pages): 144 studies on how mistrust and other barriers shape access to mental health care.",
+      pdf: "/documents/capstone/milestone-2-systematic-review.pdf",
+      preview: "/images/mms-capstone/papers/m2-preview.jpg",
+    },
+    {
+      title: "Milestone 1: Environmental scan",
+      note: "Mapping the barriers marginalized groups face in Canada's mental health system, and who holds a stake in fixing them.",
+      pdf: "/documents/capstone/milestone-1-environmental-scan.pdf",
+      preview: "/images/mms-capstone/papers/m1scan-preview.jpg",
+    },
+    {
+      title: "Milestone 1: Executive summary",
+      note: "Our problem, research question, progress and next steps on one page.",
+      pdf: "/documents/capstone/milestone-1-executive-summary.pdf",
+      preview: "/images/mms-capstone/papers/m1exec-preview.jpg",
     },
   ],
   photo: {

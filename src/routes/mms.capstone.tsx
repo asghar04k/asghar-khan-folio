@@ -100,6 +100,34 @@ function CapstonePage() {
         ))}
       </ul>
 
+      <SectionHeading note="Our team's papers. Click a preview to open the full PDF.">Papers</SectionHeading>
+      <ul className="grid gap-5 sm:grid-cols-3">
+        {c.papers.map((p) => (
+          <Reveal as="li" key={p.pdf}>
+            <a
+              href={p.pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition hover:border-primary"
+            >
+              <div className="aspect-[4/5] overflow-hidden border-b border-border bg-white">
+                <img
+                  src={p.preview}
+                  alt={`First page of ${p.title}`}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top transition group-hover:scale-[1.02]"
+                />
+              </div>
+              <div className="p-5">
+                <h3 className="font-medium">{p.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{p.note}</p>
+                <p className="mt-3 text-sm text-primary">Open PDF</p>
+              </div>
+            </a>
+          </Reveal>
+        ))}
+      </ul>
+
       <Reveal className="mt-10">
         <figure className="mx-auto max-w-xl overflow-hidden rounded-2xl border border-border">
           <img src={c.photo.src} alt={c.photo.alt} loading="lazy" className="w-full" />
