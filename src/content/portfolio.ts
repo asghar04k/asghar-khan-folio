@@ -1299,21 +1299,6 @@ export const mmsRotations: MmsRotation[] = [
         alt: "A microscope with a slide on the stage",
         caption: "The microscope used to image the sections.",
       },
-      {
-        src: "/images/mms-rotations/khokhar-lab-run.jpg",
-        alt: "Lab members in a circle on the grass after a group run, with the run's route and stats overlaid",
-        caption: "A lab outing: the neuroscience grad run.",
-      },
-      {
-        src: "/images/mms-rotations/khokhar-lab-coat-drawing.jpg",
-        alt: "Markers next to a hand-drawn rat face on a white lab coat",
-        caption: "Decorating the lab coat, one rat at a time.",
-      },
-      {
-        src: "/images/mms-rotations/khokhar-lab-coat.jpg",
-        alt: "A white lab coat covered in handwritten notes and drawings, with a large Khokhar Lab logo on the back",
-        caption: "A lab coat signed and decorated by the lab.",
-      },
     ],
     reflection: [
       "I saw how much planning goes into one result you can trust, which connects directly to what I learned in my research design course.",
@@ -1362,11 +1347,6 @@ export const mmsRotations: MmsRotation[] = [
         src: "/images/mms-rotations/merrymount-team-holiday.jpg",
         alt: "My community rotation team at a holiday display",
         caption: "My team at the end of the fall term.",
-      },
-      {
-        src: "/images/mms-rotations/st-thomas-city-hall.jpg",
-        alt: "St. Thomas city hall on a sunny day",
-        caption: "St. Thomas, home to Merrymount's second site.",
       },
       {
         src: "/images/mms-rotations/merrymount-lobby.jpg",
