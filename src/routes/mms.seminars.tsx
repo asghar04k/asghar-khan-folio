@@ -431,7 +431,7 @@ function SeminarsPage() {
           {seminarFall.summary}
         </p>
       </Reveal>
-      <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-6 grid gap-5 sm:grid-cols-2">
         {seminarFall.featured.map((f, i) => (
           <Reveal as="li" key={f.slug} delay={i * 50}>
             <article
