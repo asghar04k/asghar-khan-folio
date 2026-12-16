@@ -1088,9 +1088,11 @@ export const courseDetails: Record<string, CourseDetail> = {
       },
       {
         title: "Learning R and the Oral R Test",
-        task: "Learn the basics of R and reason through code in a one-on-one oral test (5 to 7 minutes, pencil and paper, reasoning valued over exact syntax).",
-        actions: "Details to be added.",
-        results: "Details to be added.",
+        task: "Learn the basics of R and reason through code in a one-on-one oral test (5 to 7 minutes, pencil and paper, pass/fail, and required to pass the course).",
+        actions:
+          "Practised the homework from the course code files without a computer: subsetting a data frame, a matrix and a list, generating random data, writing loops and setting up a small dataset. The test drew a few questions at random from about a dozen, such as reading a function and saying what it returns for given inputs, writing the comments that lay out the logic for a problem, an experimental design question on sample size, and working out how likely a positive diagnosis is to be right.",
+        results:
+          "The point was to follow the logic, not to memorize syntax. I can now read code line by line and explain what it does, which is how I check any script before I trust its output, including code written with AI help.",
       },
     ],
     alsoInThisCourse: {
