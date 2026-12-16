@@ -1546,14 +1546,6 @@ export const seminarFall = {
       whatStuck:
         "I can now ask whose populations are missing from my own data. Adherence, funding and drug supply matter as much as the biology, which links straight to our team's review on access to mental health care.",
     },
-    {
-      slug: "fall-third",
-      title: "Third featured item",
-      kind: "To be added",
-      setup: "Details to be added.",
-      whatIDid: "Details to be added.",
-      whatStuck: "Details to be added.",
-    },
   ],
 };
 
