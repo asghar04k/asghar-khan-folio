@@ -1155,8 +1155,9 @@ export const mmsRotations: MmsRotation[] = [
     doing: [
       "Started with a needs assessment with Dr. Jibran Khokhar and his lab manager, which set our deliverable: a full rebuild of the lab's public website.",
       "Observed perfusion, then, under the supervision of a lab member, helped move fixed brains into a sucrose solution and freeze them on dry ice for storage at -80°C.",
-      "Sat in on lab meetings, including a practice talk on how repeated cannabis vapour exposure affects movement and body temperature in mice, and saw the 3D-printed equipment the lab builds for its own experiments.",
+      "Sat in on lab meetings, including a practice talk on how repeated cannabis vapour exposure affects movement and body temperature in rats, and saw the 3D-printed equipment the lab builds for its own experiments.",
       "Rebuilt the lab's public website, whose news and publications had not been updated since 2024, and delivered it on December 7.",
+      "Handed the site over to the lab's own GitHub and hosting accounts, with a guide so Dr. Khokhar can request changes in plain language. He has already started using it.",
       "Presented the rotation to the program with my team as \"Caught in the Midbrain\".",
     ],
     deliverables: [
@@ -1297,6 +1298,16 @@ export const mmsRotations: MmsRotation[] = [
         src: "/images/mms-rotations/khokhar-microscope.jpg",
         alt: "A microscope with a slide on the stage",
         caption: "The microscope used to image the sections.",
+      },
+      {
+        src: "/images/mms-rotations/khokhar-lab-run.jpg",
+        alt: "Lab members in a circle on the grass after a group run, with the run's route and stats overlaid",
+        caption: "A lab outing: the neuroscience grad run.",
+      },
+      {
+        src: "/images/mms-rotations/khokhar-lab-coat-drawing.jpg",
+        alt: "Markers next to a hand-drawn rat face on a white lab coat",
+        caption: "Decorating the lab coat, one rat at a time.",
       },
       {
         src: "/images/mms-rotations/khokhar-lab-coat.jpg",
